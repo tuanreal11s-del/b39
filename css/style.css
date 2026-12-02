@@ -1,0 +1,44 @@
+:root{--bg:#f2f4f3;--surface:#fff;--text:#16211f;--muted:#5d6b68;--accent:#0e7a6b;--accent-text:#fff;--border:#d5dcda;--shadow:rgba(10,40,35,.28)}
+body.dark-mode{--bg:#121619;--surface:#1b2227;--text:#e8eeec;--muted:#93a39f;--accent:#f0b429;--accent-text:#1a1400;--border:#2c363c;--shadow:rgba(0,0,0,.7)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);transition:background .25s,color .25s}
+.header{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}
+.header h1{margin:0;font-size:1.4rem;letter-spacing:.5px}
+.header-right{display:flex;align-items:center;gap:18px}
+.home-link{color:var(--accent);text-decoration:none;font-size:.9rem}
+.switch{position:relative;display:inline-block;width:50px;height:26px}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;background:var(--border);border-radius:26px;cursor:pointer;transition:.25s}
+.slider::before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:var(--surface);border-radius:50%;transition:.25s}
+.switch input:checked+.slider{background:var(--accent)}
+.switch input:checked+.slider::before{transform:translateX(24px)}
+.switch input:focus-visible+.slider{outline:2px solid var(--accent);outline-offset:2px}
+.layout{display:grid;grid-template-columns:260px 1fr;gap:24px;padding:24px;max-width:1300px;margin:0 auto}
+.sidebar{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;align-self:start;position:sticky;top:80px}
+.sidebar label{font-weight:600;display:block;margin-bottom:6px}
+.sidebar input[type=text]{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-size:1rem}
+fieldset{border:0;padding:0;margin:18px 0}
+legend{font-weight:600;margin-bottom:8px;padding:0}
+#genreList label{display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0;cursor:pointer}
+#genreList input{accent-color:var(--accent);width:16px;height:16px}
+#clearBtn{width:100%;padding:9px;border:0;border-radius:6px;background:var(--accent);color:var(--accent-text);font-weight:600;cursor:pointer}
+.count{margin:0 0 14px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s;text-align:left;padding:0;color:inherit;font:inherit}
+.card:hover,.card:focus-visible{transform:scale(1.05);box-shadow:0 12px 24px var(--shadow);outline:none}
+.card img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block}
+.card-info{padding:10px 12px}
+.card-info h3{margin:0 0 4px;font-size:1rem}
+.card-info span{color:var(--muted);font-size:.875rem}
+.empty{grid-column:1/-1;color:var(--muted);padding:30px 0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal[hidden]{display:none}
+.modal-box{background:var(--surface);border-radius:12px;max-width:760px;width:100%;max-height:90vh;overflow:auto;display:grid;grid-template-columns:260px 1fr;gap:22px;padding:22px;position:relative;animation:pop .2s}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+.modal-box img{width:100%;border-radius:8px}
+.modal-info h2{margin:0 0 4px}
+.meta{color:var(--muted);margin-top:0}
+.close{position:absolute;top:8px;right:12px;font-size:2rem;line-height:1;background:none;border:0;color:var(--text);cursor:pointer}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static}}
+@media(max-width:640px){.layout{padding:14px}.header{padding:12px 14px}.home-link{display:none}.modal-box{grid-template-columns:1fr}.modal-box img{max-width:220px;margin:0 auto}.grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
