@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kéo thả</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    p {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    #box {
+      position: absolute;
+      top: 100px;
+      left: 100px;
+      width: 120px;
+      height: 120px;
+      background: #007bff;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      cursor: grab;
+      user-select: none;
+    }
+
+    #box.dragging {
+      cursor: grabbing;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <p>Nhấn giữ chuột vào khối màu xanh và kéo đến vị trí mới.</p>
+  <div id="box">Kéo tôi</div>
+
+  <script>
+    const box = document.getElementById("box");
+    let isDragging = false;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    // Nhấn chuột xuống: bắt đầu kéo, lưu khoảng cách từ con trỏ đến góc trên-trái của khối
+    box.addEventListener("mousedown", function (e) {
+      isDragging = true;
+      offsetX = e.clientX - box.offsetLeft;
+      offsetY = e.clientY - box.offsetTop;
+      box.classList.add("dragging");
+    });
+
+    // Di chuyển chuột: nếu đang kéo thì cập nhật vị trí khối
+    document.addEventListener("mousemove", function (e) {
+      if (!isDragging) return;
+
+      let x = e.clientX - offsetX;
+      let y = e.clientY - offsetY;
+
+      // Giữ khối nằm trong cửa sổ trình duyệt
+      x = Math.max(0, Math.min(x, window.innerWidth - box.offsetWidth));
+      y = Math.max(0, Math.min(y, window.innerHeight - box.offsetHeight));
+
+      box.style.left = x + "px";
+      box.style.top = y + "px";
+    });
+
+    // Thả chuột: kết thúc kéo
+    document.addEventListener("mouseup", function () {
+      isDragging = false;
+      box.classList.remove("dragging");
+    });
+  </script>
+</body>
+</html>

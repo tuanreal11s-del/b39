@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dark Mode</title>
+  <style>
+    body {
+      background: #ffffff;
+      color: #222222;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body.dark {
+      background: #121212;
+      color: #f0f0f0;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Chuyển đổi Dark Mode</h1>
+  <p>Bấm nút bên dưới để đổi giao diện sáng/tối.</p>
+  <button id="toggleBtn">Bật/Tắt Dark Mode</button>
+
+  <script>
+    const btn = document.getElementById("toggleBtn");
+
+    btn.addEventListener("click", function () {
+      document.body.classList.toggle("dark");
+    });
+  </script>
+</body>
+</html>

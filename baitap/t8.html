@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bảng cửu chương</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+    }
+
+    #table {
+      display: inline-block;
+      text-align: left;
+      font-size: 20px;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="title"></h1>
+  <div id="table"></div>
+
+  <script>
+    const n = 7; // Đổi số này để xem bảng cửu chương của số khác
+    let html = "";
+
+    for (let i = 1; i <= 10; i++) {
+      html += n + " x " + i + " = " + (n * i) + "<br>";
+    }
+
+    document.getElementById("title").textContent = "Bảng cửu chương " + n;
+    document.getElementById("table").innerHTML = html;
+  </script>
+</body>
+</html>

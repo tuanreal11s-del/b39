@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tính tổng mảng</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+    }
+
+    #result {
+      font-size: 28px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Tính tổng mảng</h1>
+  <p id="arrayText"></p>
+  <div id="result"></div>
+
+  <script>
+    const numbers = [1, 5, 10, 2];
+
+    // Cách 1: dùng vòng lặp for
+    let sum = 0;
+    for (let i = 0; i < numbers.length; i++) {
+      sum += numbers[i];
+    }
+
+    // Cách 2: dùng reduce() (kết quả giống cách 1)
+    // const sum = numbers.reduce((total, n) => total + n, 0);
+
+    document.getElementById("arrayText").textContent = "Mảng: [" + numbers.join(", ") + "]";
+    document.getElementById("result").textContent = "Tổng = " + sum;
+  </script>
+</body>
+</html>

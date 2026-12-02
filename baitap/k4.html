@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phân trang danh sách</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 400px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      min-height: 330px;
+    }
+
+    li {
+      padding: 8px 12px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    #pagination {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    #pagination button {
+      padding: 8px 14px;
+      margin: 0 3px;
+      font-size: 16px;
+      cursor: pointer;
+      border: 1px solid #999;
+      background: #fff;
+    }
+
+    #pagination button.active {
+      background: #007bff;
+      color: #fff;
+      border-color: #007bff;
+    }
+  </style>
+</head>
+<body>
+  <h1>Danh sách 50 mục</h1>
+  <ul id="list"></ul>
+  <div id="pagination"></div>
+
+  <script>
+    // Tạo mảng 50 mục
+    const items = [];
+    for (let i = 1; i <= 50; i++) {
+      items.push("Mục " + i);
+    }
+
+    const itemsPerPage = 10;
+    const totalPages = Math.ceil(items.length / itemsPerPage);
+    const listEl = document.getElementById("list");
+    const paginationEl = document.getElementById("pagination");
+
+    // Hiển thị các mục của trang page
+    function showPage(page) {
+      const start = (page - 1) * itemsPerPage;
+      const end = start + itemsPerPage;
+      const pageItems = items.slice(start, end);
+
+      listEl.innerHTML = "";
+      pageItems.forEach(function (item) {
+        const li = document.createElement("li");
+        li.textContent = item;
+        listEl.appendChild(li);
+      });
+
+      updateButtons(page);
+    }
+
+    // Tạo các nút 1, 2, 3...
+    function createButtons() {
+      for (let i = 1; i <= totalPages; i++) {
+        const btn = document.createElement("button");
+        btn.textContent = i;
+        btn.addEventListener("click", function () {
+          showPage(i);
+        });
+        paginationEl.appendChild(btn);
+      }
+    }
+
+    // Đánh dấu nút của trang hiện tại
+    function updateButtons(page) {
+      const buttons = paginationEl.querySelectorAll("button");
+      buttons.forEach(function (btn, index) {
+        btn.classList.toggle("active", index + 1 === page);
+      });
+    }
+
+    createButtons();
+    showPage(1);
+  </script>
+</body>
+</html>

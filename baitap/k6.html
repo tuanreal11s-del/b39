@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Điều khiển bằng bàn phím</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    p {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    #box {
+      position: absolute;
+      top: 200px;
+      left: calc(50% - 50px);
+      width: 100px;
+      height: 100px;
+      background: #28a745;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <p>Bấm phím mũi tên LÊN / XUỐNG để di chuyển khối.</p>
+  <div id="box">Khối</div>
+
+  <script>
+    const box = document.getElementById("box");
+    const step = 20; // Mỗi lần bấm dịch chuyển 20px
+
+    function handleKey(e) {
+      let top = box.offsetTop;
+
+      if (e.key === "ArrowUp") {
+        top -= step;
+        e.preventDefault(); // Ngăn trang bị cuộn
+      } else if (e.key === "ArrowDown") {
+        top += step;
+        e.preventDefault();
+      } else {
+        return;
+      }
+
+      // Giữ khối nằm trong cửa sổ trình duyệt
+      top = Math.max(0, Math.min(top, window.innerHeight - box.offsetHeight));
+      box.style.top = top + "px";
+    }
+
+    document.addEventListener("keydown", handleKey);
+  </script>
+</body>
+</html>

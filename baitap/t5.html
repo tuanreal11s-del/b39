@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đồng hồ đếm ngược</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+    }
+
+    #display {
+      font-size: 80px;
+      font-weight: bold;
+      margin: 20px 0;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Đồng hồ đếm ngược</h1>
+  <div id="display">10</div>
+  <button id="startBtn">Bắt đầu</button>
+
+  <script>
+    const display = document.getElementById("display");
+    const startBtn = document.getElementById("startBtn");
+    let timer = null;
+
+    function countdown(seconds) {
+      // Xóa bộ đếm cũ (nếu có) để tránh chạy chồng
+      clearInterval(timer);
+
+      let timeLeft = seconds;
+      display.textContent = timeLeft;
+
+      timer = setInterval(function () {
+        timeLeft--;
+        display.textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          display.textContent = "Hết giờ!";
+        }
+      }, 1000);
+    }
+
+    startBtn.addEventListener("click", function () {
+      countdown(10);
+    });
+  </script>
+</body>
+</html>
